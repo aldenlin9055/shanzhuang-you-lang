@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>山庄有狼</title>
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+<div id="view">
+  <canvas id="stage" aria-label="雨夜山庄的圆桌"></canvas>
+  <div id="vignette"></div>
+  <div id="labels"></div>
+</div>
+
+<header id="topbar">
+  <div class="brand">山庄有狼</div>
+  <div id="phase" class="phase"></div>
+  <div id="myrole" class="myrole"></div>
+  <div class="grow"></div>
+  <button id="btn-rules" class="ghost" type="button">规则</button>
+  <button id="btn-fast" class="ghost" type="button">快进</button>
+  <button id="btn-sound" class="ghost" type="button">声音</button>
+  <button id="btn-sound-set" class="ghost caret" type="button" aria-label="声音设置" aria-expanded="false" title="声音设置：配乐 / 环境声 / 提示音">▾</button>
+  <button id="btn-restart" class="ghost" type="button">重开</button>
+</header>
+
+<div id="sound-panel" class="sound-panel" role="dialog" aria-label="声音设置" hidden>
+  <div class="sp-head">
+    <span class="sp-title">声音设置</span>
+    <button id="sp-reset" class="sp-reset" type="button">恢复默认</button>
+  </div>
+  <div class="sp-row" data-bus="music">
+    <button class="sp-switch" type="button" role="switch" aria-checked="true" aria-label="配乐开关"></button>
+    <span class="sp-name">配乐</span>
+    <input class="sp-range" type="range" min="0" max="100" step="5" value="50" aria-label="配乐音量" />
+  </div>
+  <div class="sp-row" data-bus="amb">
+    <button class="sp-switch" type="button" role="switch" aria-checked="true" aria-label="环境声开关"></button>
+    <span class="sp-name">环境声</span>
+    <input class="sp-range" type="range" min="0" max="100" step="5" value="60" aria-label="环境声音量" />
+  </div>
+  <div class="sp-row" data-bus="sfx">
+    <button class="sp-switch" type="button" role="switch" aria-checked="true" aria-label="提示音开关"></button>
+    <span class="sp-name">提示音</span>
+    <input class="sp-range" type="range" min="0" max="100" step="5" value="70" aria-label="提示音音量" />
+  </div>
+</div>
+
+<main id="sheet">
+  <section id="log" aria-live="polite"></section>
+  <section id="action">
+    <div class="tabs">
+      <button id="tab-act" class="tab on" type="button">操作</button>
+      <button id="tab-ask" class="tab" type="button">追问<span id="ask-count" class="cnt"></span></button>
+    </div>
+    <div id="pane-act" class="pane"></div>
+    <div id="pane-ask" class="pane" hidden></div>
+  </section>
+</main>
+
+<div id="banner" class="banner" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<div id="modal" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true">
+    <div id="modal-body"></div>
+    <div id="modal-foot"></div>
+  </div>
+</div>
+
+<div id="start" class="start">
+  <div class="start-card">
+    <h1>山庄有狼</h1>
+    <p class="sub">雨夜 · 圆桌 · 七个人里藏着三匹狼</p>
+    <ul>
+      <li><b>狼人 ×3</b>每晚一起袭击一个人；白天可以伪装成好人。</li>
+      <li><b>预言家</b>每晚查验一个人是狼人还是好人。</li>
+      <li><b>女巫</b>一瓶解药、一瓶毒药，每晚最多用一瓶。</li>
+      <li><b>猎人</b>出局时可以开枪带走一个人（被毒杀除外）。</li>
+      <li><b>平民 ×1</b>没有技能，靠推理和投票。</li>
+    </ul>
+    <button id="btn-start" class="primary" type="button">开始游戏</button>
+    <p class="hint">1 名真人 + 6 名电脑 · 7 人标准局 · 一局约 5–10 分钟</p>
+    <p id="start-fatal" class="fatal" hidden></p>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/core/rng.js"></script>
+<script src="src/core/rules.js"></script>
+<script src="src/core/engine.js"></script>
+<script src="src/core/view.js"></script>
+<script src="src/core/runner.js"></script>
+<script src="src/ai/parse.js"></script>
+<script src="src/ai/memory.js"></script>
+<script src="src/ai/belief.js"></script>
+<script src="src/ai/policy.js"></script>
+<script src="src/ai/speech.js"></script>
+<script src="src/ai/ai.js"></script>
+<script src="src/ui/scene.js"></script>
+<script src="src/ui/audio.js"></script>
+<script src="src/ui/app.js"></script>
+</body>
+</html>
